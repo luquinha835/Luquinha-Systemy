@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>LuquinhaSystemy 3.0</title>
+
+<style>
+
+body{
+margin:0;
+font-family:monospace;
+background:black;
+color:#00ff00;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* MATRIX BACKGROUND */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* LOGIN */
+
+#login{
+background:rgba(0,0,0,0.85);
+border:2px solid #00ff00;
+padding:40px;
+border-radius:10px;
+text-align:center;
+width:320px;
+box-shadow:0 0 20px #00ff00;
+}
+
+input{
+width:90%;
+padding:10px;
+margin-top:15px;
+background:black;
+border:1px solid #00ff00;
+color:#00ff00;
+font-family:monospace;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:black;
+border:1px solid #00ff00;
+color:#00ff00;
+cursor:pointer;
+}
+
+/* APP */
+
+#app{
+display:none;
+background:rgba(0,0,0,0.9);
+border:2px solid #00ff00;
+padding:40px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 20px #00ff00;
+}
+
+.appbtn{
+display:block;
+width:220px;
+margin:15px auto;
+padding:12px;
+font-size:16px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+#login,#app{
+width:90%;
+padding:25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="login">
+
+<h2>Luquinha Systemy</h2>
+
+<p>Digite a senha</p>
+
+<input type="password" id="senha" placeholder="senha">
+
+<br>
+
+<button onclick="entrar()">ENTRAR</button>
+
+</div>
+
+
+<div id="app">
+
+<h2>LuquinhaSystemy</h2>
+
+<button class="appbtn" onclick="security()">🛡️ Security</button>
+
+<button class="appbtn" onclick="cameras()">📷 Cameras</button>
+
+</div>
+
+
+<audio id="alarm">
+<source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg">
+</audio>
+
+
+<script>
+
+/* LOGIN */
+
+function entrar(){
+
+let senha=document.getElementById("senha").value
+
+if(senha==="zxcvbnm"){
+
+document.getElementById("login").style.display="none"
+document.getElementById("app").style.display="block"
+
+}else{
+
+document.getElementById("alarm").play()
+
+setTimeout(()=>{
+window.location.href="https://luquinha835.github.io/luquinha-systemy.banimento/"
+},1500)
+
+}
+
+}
+
+/* BOTÕES */
+
+function security(){
+window.location.href="https://luquinha835.github.io/taboi-securyti"
+}
+
+function cameras(){
+window.location.href="https://camerasdomundo.com/"
+}
+
+/* MATRIX EFFECT */
+
+let canvas=document.getElementById("matrix")
+let ctx=canvas.getContext("2d")
+
+canvas.height=window.innerHeight
+canvas.width=window.innerWidth
+
+let letters="01"
+letters=letters.split("")
+
+let fontSize=14
+let columns=canvas.width/fontSize
+
+let drops=[]
+
+for(let x=0;x<columns;x++)
+drops[x]=1
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)"
+ctx.fillRect(0,0,canvas.width,canvas.height)
+
+ctx.fillStyle="#0f0"
+ctx.font=fontSize+"px monospace"
+
+for(let i=0;i<drops.length;i++){
+
+let text=letters[Math.floor(Math.random()*letters.length)]
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize)
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0
+
+drops[i]++
+
+}
+
+}
+
+setInterval(draw,33)
+
+/* DIGIT ANIMATION */
+
+let senhaInput=document.getElementById("senha")
+
+senhaInput.addEventListener("keydown",function(){
+senhaInput.style.boxShadow="0 0 10px #00ff00"
+setTimeout(()=>{
+senhaInput.style.boxShadow="none"
+},150)
+})
+
+</script>
+
+</body>
+</html>
